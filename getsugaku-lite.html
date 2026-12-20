@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="一人分の報酬を直接入力して社会保険の随時改定を確認できます。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://do-guya.goatcounter.com/count; connect-src 'none'; base-uri 'none'; form-action 'none';">
 <title>月額変更チェッカー（簡易版） | ドーグヤ</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjgiIGZpbGw9IiMxZTMwMjciLz4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYWM4YzU0IiBzdHJva2Utd2lkdGg9IjEuOCIvPgo8ZyBmaWxsPSIjYzlhNjZiIj4KPHJlY3QgeD0iMjgiIHk9IjciIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIiByeD0iMSIvPgo8cmVjdCB4PSIyOCIgeT0iNyIgd2lkdGg9IjgiIGhlaWdodD0iMTAiIHJ4PSIxIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAzMiAzMikiLz4KPHJlY3QgeD0iMjgiIHk9IjciIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIiByeD0iMSIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMzIgMzIpIi8+CjxyZWN0IHg9IjI4IiB5PSI3IiB3aWR0aD0iOCIgaGVpZ2h0PSIxMCIgcng9IjEiIHRyYW5zZm9ybT0icm90YXRlKDEzNSAzMiAzMikiLz4KPHJlY3QgeD0iMjgiIHk9IjciIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIiByeD0iMSIgdHJhbnNmb3JtPSJyb3RhdGUoMTgwIDMyIDMyKSIvPgo8cmVjdCB4PSIyOCIgeT0iNyIgd2lkdGg9IjgiIGhlaWdodD0iMTAiIHJ4PSIxIiB0cmFuc2Zvcm09InJvdGF0ZSgyMjUgMzIgMzIpIi8+CjxyZWN0IHg9IjI4IiB5PSI3IiB3aWR0aD0iOCIgaGVpZ2h0PSIxMCIgcng9IjEiIHRyYW5zZm9ybT0icm90YXRlKDI3MCAzMiAzMikiLz4KPHJlY3QgeD0iMjgiIHk9IjciIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIiByeD0iMSIgdHJhbnNmb3JtPSJyb3RhdGUoMzE1IDMyIDMyKSIvPgo8L2c+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE5IiBmaWxsPSIjMWUzMDI3IiBzdHJva2U9IiNjOWE2NmIiIHN0cm9rZS13aWR0aD0iNSIvPgo8cGF0aCBkPSJNMTkgNDdjMy02IDUtMTQgOS0yMCA1LTcgMTItMTEgMjAtMTItMSAxMS02IDE4LTE0IDIybC03IDMtNiA5eiIgZmlsbD0iI2Y0ZDg5YiIgc3Ryb2tlPSIjMWUzMDI3IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjEgNDcgNDAgMjVNMjkgMzdsLTEtNW01IDEgNS0yIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODUwNDQiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+">
 <style>
@@ -75,7 +75,7 @@ input::placeholder{color:#6f786e}
 </div>
 <div class="footer"><span>通常の随時改定を対象とする検算用ツールです。特殊な事例や届出の最終判断は原資料をご確認ください。</span><span>令和8年12月時点の等級表</span></div>
 <details class="sources"><summary>適用範囲・根拠資料</summary><p>被保険者区分の変更、複数回の固定的賃金変動、非固定的手当の複合的な新設・廃止、年間平均、二以上事業所勤務、休業等の特殊事例は個別確認が必要です。本版では令和8年1月～令和9年8月の改定を対象とします。徴収月の計算は行いません。</p><p><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-02.html" target="_blank" rel="noopener noreferrer">日本年金機構｜随時改定（月額変更届）</a>　<a href="https://www.kyoukaikenpo.or.jp/~/media/Files/shared/hokenryouritu/r8/ippan/R8_40fukuoka.pdf" target="_blank" rel="noopener noreferrer">協会けんぽ｜令和8年度 等級表</a></p></details>
-</main>
+<p class="footer">訪問数のみ集計（GoatCounter）。入力データ・判定結果は送信しません。</p></main>
 <script>
 'use strict';
 const HEALTH=[58,68,78,88,98,104,110,118,126,134,142,150,160,170,180,190,200,220,240,260,280,300,320,340,360,380,410,440,470,500,530,560,590,620,650,680,710,750,790,830,880,930,980,1030,1090,1150,1210,1270,1330,1390].map(x=>x*1000);
@@ -231,4 +231,5 @@ $('checker').addEventListener('change',e=>{if(e.target.id==='start')refreshDates
 $('checker').addEventListener('reset',()=>{setTimeout(()=>{hasResult=false;setLiveAverageVisibility(false);refreshDates();refreshPrior();refreshLiveTotals();$('result').hidden=true;$('empty').hidden=false;$('changed').hidden=true;$('error').hidden=true;$('resultTag').textContent='';document.querySelectorAll('.invalid').forEach(x=>x.classList.remove('invalid'));$('start').focus()},0)});
 $('example').addEventListener('click',()=>{let ex={start:'2026-09',direction:'up',insured:'17',health:'260000',pension:'260000',total0:'300000',total1:'306000',total2:'294000',days0:'31',days1:'30',days2:'31',priorHealth:'',priorPension:''};for(let key of Object.keys(ex))$(key).value=ex[key];refreshDates();refreshPrior();refreshLiveTotals();document.querySelectorAll('.invalid').forEach(el=>el.classList.remove('invalid'));$('error').hidden=true;render(validate().data,calculate(validate().data));});
 refreshDates();refreshPrior();refreshLiveTotals();
-</script></body></html>
+</script><img src="https://do-guya.goatcounter.com/count?p=%2Fgetsugaku-lite.html" width="1" height="1" alt="" aria-hidden="true" referrerpolicy="no-referrer" style="position:absolute;opacity:0;pointer-events:none">
+</body></html>
