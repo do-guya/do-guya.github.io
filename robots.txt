@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://do-guya.github.io/sitemap.xml
