@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="一人分の報酬を直接入力して社会保険の随時改定を確認できます。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>月額変更チェッカー（簡易版） | ドグヤ</title>
+<style>
+:root{--ink:#223b43;--nav:#17373d;--muted:#63767b;--line:#dce5e4;--bg:#f2f6f5;--green:#08796b;--light:#e4f3ee;--amber:#98620b;--warning:#fff4da;--red:#a52c36;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #65c8b6;outline-offset:3px}header{background:var(--nav);color:white;padding:12px 24px}.header-inner{max-width:1080px;display:flex;align-items:center;justify-content:space-between;margin:auto;gap:10px}.brand{display:flex;gap:11px;align-items:center}.logo{display:grid;place-items:center;width:37px;height:37px;background:#d8f1e7;color:var(--nav);border-radius:8px;font-size:21px;font-weight:900}.brand strong{font-size:19px;letter-spacing:.1em}.brand small{display:block;font-size:11px;letter-spacing:.02em;color:#c1d5d6}.privacy{font-size:12px;color:#d5e8e2;display:flex;align-items:center;gap:6px}.privacy:before{content:"";width:7px;height:7px;border-radius:50%;background:#72d2ad}.wrap{max-width:1080px;margin:auto;padding:27px 24px 40px}.heading{margin:0 0 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.heading h1{margin:0;font-size:31px;letter-spacing:-.035em;line-height:1.25}.heading p{margin:6px 0 0;font-size:14px;color:var(--muted)}.version{border:1px solid #cedbd8;background:#e6eeeb;color:#54716d;font-size:12px;border-radius:5px;padding:4px 8px;white-space:nowrap;margin-top:4px}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 9px #17373d06;min-width:0}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{margin:0;font-size:19px}.panel-body{padding:20px}.section{margin-bottom:19px}.section:last-child{margin-bottom:0}.section-title{font-weight:750;font-size:14px;margin:0 0 10px;display:flex;align-items:center;gap:6px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field label,.label{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:650;margin-bottom:5px}.req{color:var(--green);font-size:11px}input,select{width:100%;border:1px solid #cbdad8;border-radius:7px;min-height:42px;padding:8px 11px;background:white;color:var(--ink);font-size:15px;min-width:0}input::placeholder{color:#94a3a6}input[inputmode=numeric]{font-variant-numeric:tabular-nums}select{appearance:none;padding-right:31px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23596e71' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-position:right 10px center;background-repeat:no-repeat;cursor:pointer}.unit-wrap{position:relative}.unit-wrap input{padding-right:36px}.unit-wrap span{position:absolute;right:11px;top:10px;color:var(--muted);font-size:13px;pointer-events:none}.subtext{font-size:12px;color:var(--muted);margin:5px 0 0}.help{position:relative;display:inline-flex;flex-shrink:0;vertical-align:middle;align-items:center;justify-content:center;line-height:1;min-width:18px}.hint{display:grid;place-items:center;border:1px solid #a6b9b5;background:white;color:#52736d;border-radius:50%;width:18px;height:18px;font-size:12px;font-weight:bold;line-height:1;padding:0;cursor:help}.tip{position:absolute;visibility:hidden;opacity:0;z-index:50;top:27px;left:50%;transform:translateX(-50%);width:min(290px,84vw);background:#213f44;color:white;padding:11px 13px;font-size:13px;line-height:1.6;border-radius:8px;font-weight:400;box-shadow:0 5px 20px #132d3855;pointer-events:none;text-align:left}.help:hover .tip,.help:focus-within .tip,.help.open .tip{visibility:visible;opacity:1}.help.hoverhide .tip{visibility:hidden;opacity:0}.divider{height:1px;background:var(--line);border:0;margin:16px 0}.month-data{border:1px solid var(--line);border-radius:9px;overflow:visible;background:#f7faf9;padding:11px 13px}.month-head,.month-row{display:grid;grid-template-columns:86px minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center}.month-head{margin-bottom:8px}.month-head label{font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px}.month-row{margin-bottom:8px}.month-row:last-child{margin-bottom:0}.month-label{font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.month-label small{display:block;font-size:11px;font-weight:400;color:var(--muted)}.monthly input{background:white}.live-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.live-totals.single .live-total:first-child{grid-column:1/-1}.live-total{border:1px solid #d3e4df;background:#edf6f2;border-radius:7px;padding:9px 11px;min-width:0}.live-total label{display:block;color:#4c6b67;font-size:13px;font-weight:700}.live-total output{display:inline-block;font-size:21px;font-weight:780;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere}.live-total .live-unit{font-size:12px;color:#63767b;margin-left:3px}.live-note{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.5}.actions{display:flex;gap:9px;margin-top:18px}.primary{flex:1;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:8px;padding:12px 18px;font-weight:750;letter-spacing:.03em;font-size:15px}.primary:hover{background:#056255}.ghost{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;padding:12px 18px;font-size:14px;font-weight:650}.ghost:hover{background:#edf5f1}.linklike{background:transparent;border:0;padding:0;color:var(--green);font-size:13px;font-weight:650}.error{color:var(--red);font-size:13px;background:#fff0f1;border:1px solid #edc4c7;padding:10px 12px;border-radius:7px;margin:13px 0 0}.invalid{border-color:var(--red)}[hidden]{display:none!important}.result-panel{padding:0}.result-placeholder{padding:52px 22px;text-align:center;color:var(--muted);font-size:14px;min-height:230px;display:grid;place-items:center;gap:10px;align-content:center}.placeholder-icon{width:48px;height:48px;border:1px solid #d8e4e1;background:#f0f7f3;border-radius:11px;display:grid;place-items:center;color:#71988d}.placeholder-icon svg{width:26px;height:26px}.result-body{padding:17px 20px}.status{display:flex;align-items:flex-start;gap:11px;padding:14px;border-radius:9px;background:var(--light);color:#065b51;margin-bottom:14px}.status.warn{background:var(--warning);color:#82540c}.status.off{background:#eaf0f0;color:#4f666c}.status strong{font-size:21px;line-height:1.25;display:block}.status p{font-size:13px;margin:4px 0 0}.status-reasons{font-size:13px;margin:6px 0 0;padding-left:1.2em;font-weight:650}.status-reasons li+li{margin-top:4px}.status-symbol{border:1px solid currentColor;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;line-height:1;font-weight:bold;flex-shrink:0;font-size:19px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 15px}.metric{background:#f4f7f6;padding:10px 11px;border-radius:7px}.metric small{display:block;font-weight:bold;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:20px;line-height:1.35;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}.metric strong span{font-weight:400;font-size:12px;letter-spacing:0}.metric.form-total.single{grid-column:1/-1}.metric.form-date{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.metric.form-date strong{font-size:18px}.form-table-scroll{width:100%;overflow-x:auto;margin:0 0 9px;border:1px solid #ccdcd8;border-radius:7px}.form-table{width:100%;min-width:370px;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.35;background:#fff}.form-table .month-col{width:14%}.form-table .days-col{width:10%}.form-table .split-col{width:11%}.form-table .sum-col{width:25%}.form-table .summary-col{width:29%}.form-table th,.form-table td{border-right:1px solid #dce5e4;border-bottom:1px solid #dce5e4;padding:7px 4px;vertical-align:middle;text-align:center}.form-table th:last-child,.form-table td:last-child{border-right:0}.form-table tbody tr:last-child td,.form-table tbody tr:last-child th{border-bottom:0}.form-table thead th{background:#edf5f2;font-weight:700;color:#456762;font-size:12px;white-space:normal}.form-table thead th .field-no{display:block;line-height:1.15}.form-table thead th .formula{font-size:10px;white-space:nowrap;font-weight:400}.form-table tbody th{font-size:14px;font-weight:700}.form-table .year{display:block;color:var(--muted);font-size:11px;font-weight:400}.form-table .unavailable{color:#879795;background:#f7faf9;font-size:14px;font-weight:400}.form-table .money-cell,.form-table .summary-cell{text-align:right;overflow-wrap:anywhere}.form-table .money-cell strong,.form-table .summary-cell strong{font-size:14px;letter-spacing:-.035em;font-weight:760}.form-table .money-cell .unit,.form-table .summary-cell .unit,.form-table .day-unit{font-size:11px;font-weight:400;color:var(--muted);margin-left:1px}.form-table .summary-cell{background:#edf5f2;padding:6px 6px 7px}.form-table .summary-cell .summary-label{display:block;font-size:11px;font-weight:750;color:#456762;text-align:left;margin-bottom:3px}.form-table .summary-cell.unavailable{background:#f7faf9}.form-table .summary-cell.empty-summary{background:#fff}.form-date-row{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#f4f7f6;border-radius:7px;padding:8px 10px;margin:0 0 8px}.form-date-row span{font-size:12px;font-weight:700;color:var(--muted)}.form-date-row strong{font-size:16px;white-space:nowrap}.form-note.table-note{margin:0 0 13px}.form-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 7px}.form-heading strong{font-size:14px}.form-heading span{font-size:12px;color:var(--muted)}.form-note{font-size:12px;color:var(--muted);margin:-6px 0 13px;line-height:1.6}.metric .field-label{font-size:13px}.metric .calc-caption{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:1px}.insurance-list{display:grid;gap:10px}.ins{border:1px solid var(--line);border-radius:8px;padding:12px}.ins-header{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}.ins-header strong{font-size:14px}.badge{font-weight:bold;font-size:11px;padding:3px 6px;border-radius:4px;white-space:nowrap;background:#eaf0f0;color:#4f666c}.badge.good{background:var(--light);color:#065b51}.badge.warn{background:var(--warning);color:#82540c}.ins-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.ins-grid small{display:block;color:var(--muted);font-size:11px}.ins-grid strong{font-size:17px;display:block;line-height:1.4;letter-spacing:-.04em}.ins-grid .grade{font-size:12px;color:var(--muted)}.arrow{color:#8ca29f;font-weight:bold}.grade-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;min-height:22px}.grade-diff{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.grade-diff.high{display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;border-radius:5px;background:#dcefe8;color:#075f52;font-size:15px;font-weight:800;line-height:1.3;border:1px solid #b7dcd0}.grade-diff.high.warn{background:#fff0d0;color:#864a00;border-color:#e6c481}.grade-diff.high.off{background:#e4f0ed;color:#28645a;border-color:#c2d8d2}.reason{font-size:12px;color:var(--muted);margin:8px 0 0}.conditions{margin:16px 0 4px;display:grid;gap:8px}.condition{display:flex;align-items:flex-start;gap:8px;font-size:13px;border-top:1px solid var(--line);padding-top:8px}.cond-mark{flex:0 0 17px;display:grid;place-items:center;border-radius:50%;height:17px;background:var(--light);color:var(--green);font-size:12px;font-weight:800;margin-top:2px}.cond-mark.off{background:#eaf0f0;color:#5a6b6e}.cond-mark.warn{background:var(--warning);color:#82540c}.cond-label{font-weight:bold;display:block}.condition small{font-size:12px;color:var(--muted)}.changed{padding:10px 15px;color:#775716;background:#fff4db;border-top:1px solid #f3e5c3;font-size:13px}.footer{display:flex;justify-content:space-between;gap:13px;flex-wrap:wrap;margin-top:22px;font-size:12px;color:var(--muted)}.sources{margin:12px 0 0;padding:0;border:0;font-size:12px;color:var(--muted)}.sources summary{cursor:pointer}.sources a{color:#2b776d;text-decoration:underline}.sources p{margin:7px 0}.limit{color:#5f7478;font-size:12px;margin:12px 0 0}.month-row label.sr-only,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.prior{margin-top:9px;padding:10px 11px;border:1px solid #d6e6e1;border-radius:7px;background:#f6faf8}.prior .field{margin-top:5px}.prior .field label{font-size:13px}.prior .subtext{margin-top:6px}@media(max-width:820px){.wrap{padding:22px 15px 35px}.layout{grid-template-columns:1fr}.tip{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;transform:none}.heading h1{font-size:26px}.result-placeholder{min-height:150px;padding:30px 15px}}@media(max-width:460px){.old-grade-grid{grid-template-columns:1fr}header{padding:10px 14px}.brand small{display:none}.privacy{font-size:10px}.heading h1{font-size:24px}.heading p{font-size:12px}.heading{margin-bottom:16px}.panel-head{padding:13px 15px}.panel-body,.result-body{padding:15px}.grid2{gap:9px}.field label,.label{font-size:13px}.month-data{padding:10px}.month-head,.month-row{grid-template-columns:68px minmax(0,1.3fr) minmax(0,1fr);gap:6px}.month-label{font-size:12px}.month-head label{font-size:12px}.unit-wrap input{padding-right:27px;padding-left:6px}.unit-wrap span{right:7px;font-size:11px}.metric strong{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="brand"><div class="logo" aria-hidden="true">具</div><div><strong>ドグヤ</strong><small>事務のための、小さな道具屋。</small></div></div><div class="privacy">入力データ保存・送信なし</div></div></header>
+<main class="wrap">
+<div class="heading"><div><h1>月額変更チェッカー</h1><p>一人分の給与情報から、随時改定の候補を確認します。</p></div><span class="version">簡易版</span></div>
+<div class="layout">
+<section class="panel"><div class="panel-head"><h2>給与情報</h2><button class="linklike" type="button" id="example">入力例</button></div>
+<form id="checker" novalidate autocomplete="off" class="panel-body">
+<div class="section grid2">
+<div class="field"><label for="start">変動後の給与支給月 <span data-help="start"></span></label><input id="start" type="month" min="2025-10" max="2027-05" required></div>
+<div class="field"><label for="direction">固定的賃金の変動 <span data-help="direction"></span></label><select id="direction" required><option value="">選択</option><option value="up">上昇（昇給）</option><option value="down">下降（降給）</option><option value="none">変動なし</option><option value="unknown">複合変動・不明</option></select></div>
+</div>
+<div class="section">
+<div class="field"><label for="insured">被保険者区分 <span data-help="insured"></span></label><select id="insured"><option value="17">一般被保険者等（17日以上）</option><option value="11">特定適用事業所等の短時間労働者（11日以上）</option><option value="unknown">区分変更・不明</option></select></div>
+</div>
+<hr class="divider">
+<div class="section"><div class="section-title">従前の標準報酬月額 <span data-help="old"></span></div>
+<div class="grid2 old-grade-grid">
+<div class="field"><label for="health">健康保険</label><select id="health" required aria-label="健康保険の従前標準報酬月額"><option value="">選択</option></select></div>
+<div class="field"><label for="pension">厚生年金</label><select id="pension" required aria-label="厚生年金の従前標準報酬月額"><option value="">選択</option></select></div>
+</div>
+<p class="subtext">加入していない制度は「対象外」を選択してください。</p>
+<div class="prior" id="priorBox" hidden><div class="subtext" style="margin-top:0">上下限の1等級差例外を確認する場合のみ入力します。</div><div class="grid2">
+<div class="field" id="priorHealthField" hidden><label for="priorHealth">健保・従前決定時の報酬 <span data-help="prior"></span></label><div class="unit-wrap"><input id="priorHealth" inputmode="numeric" placeholder="任意"><span>円</span></div></div>
+<div class="field" id="priorPensionField" hidden><label for="priorPension">厚年・従前決定時の報酬 <span data-help="prior"></span></label><div class="unit-wrap"><input id="priorPension" inputmode="numeric" placeholder="任意"><span>円</span></div></div>
+</div></div>
+</div>
+<div class="section"><div class="section-title">変動後3か月の給与</div>
+<div class="month-data">
+<div class="month-head"><span></span><label>報酬月額 <span data-help="total"></span></label><label>支払基礎日数 <span data-help="days"></span></label></div>
+<div class="month-row"><div class="month-label"><span id="m0">1か月目</span><small>変動月</small></div><div class="unit-wrap"><label class="sr-only" for="total0">1か月目報酬月額</label><input id="total0" inputmode="numeric" placeholder="0" required><span>円</span></div><div class="unit-wrap"><label class="sr-only" for="days0">1か月目支払基礎日数</label><input id="days0" inputmode="numeric" placeholder="0" required><span>日</span></div></div>
+<div class="month-row"><div class="month-label"><span id="m1">2か月目</span></div><div class="unit-wrap"><label class="sr-only" for="total1">2か月目報酬月額</label><input id="total1" inputmode="numeric" placeholder="0" required><span>円</span></div><div class="unit-wrap"><label class="sr-only" for="days1">2か月目支払基礎日数</label><input id="days1" inputmode="numeric" placeholder="0" required><span>日</span></div></div>
+<div class="month-row"><div class="month-label"><span id="m2">3か月目</span></div><div class="unit-wrap"><label class="sr-only" for="total2">3か月目報酬月額</label><input id="total2" inputmode="numeric" placeholder="0" required><span>円</span></div><div class="unit-wrap"><label class="sr-only" for="days2">3か月目支払基礎日数</label><input id="days2" inputmode="numeric" placeholder="0" required><span>日</span></div></div>
+<div class="live-totals" id="liveTotals" aria-live="polite" aria-atomic="true"><div class="live-total"><label for="liveTotal">⑭ 総計</label><output id="liveTotal" for="total0 total1 total2">—</output><span class="live-unit">円</span></div><div class="live-total" id="liveAverageTile"><label for="liveAverage">⑮ 平均額</label><output id="liveAverage" for="total0 total1 total2">—</output><span class="live-unit">円</span></div></div>
+<p class="live-note" id="liveNote">3か月分の入力額を自動集計（平均額は1円未満切捨て）。判定前の参考値です。</p>
+</div></div>
+<div id="error" class="error" role="alert" hidden></div>
+<div class="actions"><button class="primary" type="submit">判定する</button><button class="ghost" type="reset">クリア</button></div>
+</form></section>
+<section class="panel result-panel" aria-labelledby="resultHeading"><div class="panel-head"><h2 id="resultHeading">判定結果</h2><span class="subtext" id="resultTag"></span></div>
+<div id="empty" class="result-placeholder"><div class="placeholder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h2m4 0h2"/></svg></div><div>給与情報を入力して<br>「判定する」を押してください。</div></div>
+<div id="result" class="result-body" aria-live="polite" hidden></div><div id="changed" class="changed" role="status" hidden>入力内容が変更されました。再判定してください。</div>
+</section>
+</div>
+<div class="footer"><span>通常の随時改定を対象とする検算用ツールです。特殊な事例や届出の最終判断は原資料をご確認ください。</span><span>令和8年12月時点の等級表</span></div>
+<details class="sources"><summary>適用範囲・根拠資料</summary><p>被保険者区分の変更、複数回の固定的賃金変動、非固定的手当の複合的な新設・廃止、年間平均、二以上事業所勤務、休業等の特殊事例は個別確認が必要です。本版では令和8年1月～令和9年8月の改定を対象とします。徴収月の計算は行いません。</p><p><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20150515-02.html" target="_blank" rel="noopener noreferrer">日本年金機構｜随時改定（月額変更届）</a>　<a href="https://www.kyoukaikenpo.or.jp/~/media/Files/shared/hokenryouritu/r8/ippan/R8_40fukuoka.pdf" target="_blank" rel="noopener noreferrer">協会けんぽ｜令和8年度 等級表</a></p></details>
+</main>
+<script>
+'use strict';
+const HEALTH=[58,68,78,88,98,104,110,118,126,134,142,150,160,170,180,190,200,220,240,260,280,300,320,340,360,380,410,440,470,500,530,560,590,620,650,680,710,750,790,830,880,930,980,1030,1090,1150,1210,1270,1330,1390].map(x=>x*1000);
+const HEALTH_LIMITS=[63,73,83,93,101,107,114,122,130,138,146,155,165,175,185,195,210,230,250,270,290,310,330,350,370,395,425,455,485,515,545,575,605,635,665,695,730,770,810,855,905,955,1005,1055,1115,1175,1235,1295,1355].map(x=>x*1000);
+const PENSION=HEALTH.slice(3,35),PENSION_LIMITS=HEALTH_LIMITS.slice(3,34);
+const TABLES={health:{values:HEALTH,limits:HEALTH_LIMITS,lo:53000,hi:1415000},pension:{values:PENSION,limits:PENSION_LIMITS,lo:83000,hi:665000}};
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>Number.isFinite(x)?x.toLocaleString('ja-JP'):'—';
+const normalize=v=>String(v??'').normalize('NFKC').trim().replace(/[,，\s円]/g,'');
+function n(v){const s=normalize(v);return /^\d+$/.test(s)&&Number.isSafeInteger(Number(s))?Number(s):null}
+function oldValue(v,table){const s=normalize(v);if(/^(対象外|未加入|非加入|-)$/.test(s))return 'na';const x=n(v);return table.values.includes(x)?x:null}
+function shift(m,d){const [y,k]=m.split('-').map(Number),date=new Date(Date.UTC(y,k-1+d,1));return date.getUTCFullYear()+'-'+String(date.getUTCMonth()+1).padStart(2,'0')}
+function monthLabel(m){if(!/^\d{4}-\d{2}$/.test(m))return '—';const [y,k]=m.split('-');return y+'年'+Number(k)+'月'}
+function grade(v,table){let i=0;while(i<table.limits.length&&v>=table.limits[i])i++;return {grade:i+1,amount:table.values[i]}}
+function evaluateScheme(old,average,prior,table,direction,daysOK,insured){
+ if(old==='na')return {state:'na',reason:'非加入',old:null,new:null,diff:null};
+ const oldGrade=table.values.indexOf(old)+1,computed=grade(average,table),diff=computed.grade-oldGrade;
+ let r={state:'off',reason:'等級差なし',old:{grade:oldGrade,amount:old},new:computed,diff};
+ // A general candidate is only valid if all known conditions are satisfied.
+ if(direction==='none'){r.reason='固定的賃金の変動なし';return r}
+ if(insured==='unknown'){r.state='warn';r.reason='被保険者区分・各月の基準日数を確認';return r}
+ if(!daysOK){r.reason='基礎日数の要件未充足';return r}
+ if(direction==='unknown'){r.state='warn';r.reason='賃金体系の変更内容・変動方向を個別確認';return r}
+ if(diff===0)return r;
+ const sign=direction==='up'?1:-1;
+ if(Math.sign(diff)!==sign){r.reason='固定的賃金と等級の変動方向が不一致';return r}
+ if(Math.abs(diff)>=2){r.state='good';r.reason='2等級以上の差・変動方向一致';return r}
+ const max=table.values.length;
+ if((oldGrade===max-1&&computed.grade===max&&average>=table.hi)||(oldGrade===2&&computed.grade===1&&average<table.lo)){r.state='good';r.reason='上下限にわたる1等級差の例外';return r}
+ if((oldGrade===1&&computed.grade===2)||(oldGrade===max&&computed.grade===max-1)){
+   if(prior===null){r.state='warn';r.reason='1等級差の上下限例外を確認するため、従前決定時の報酬額を入力';return r}
+   if(grade(prior,table).grade!==oldGrade){r.state='warn';r.reason='従前決定時の報酬額と従前等級の整合性を確認';return r}
+   if((oldGrade===1&&prior<table.lo)||(oldGrade===max&&prior>=table.hi)){r.state='good';r.reason='上下限にわたる1等級差の例外';return r}
+ }
+ r.reason='1等級差（上下限の例外なし）';return r;
+}
+function payrollTotals(totals){
+ if(totals.length!==3||totals.some(x=>!Number.isSafeInteger(x)||x<0||x>100000000))return null;
+ const total=totals.reduce((a,b)=>a+b,0);
+ return {total,average:Math.floor(total/3)};
+}
+function refreshLiveTotals(){
+ const t=payrollTotals([0,1,2].map(i=>n($('total'+i).value)));
+ $('liveTotal').textContent=t?fmt(t.total):'—';
+ $('liveAverage').textContent=t?fmt(t.average):'—';
+}
+function setLiveAverageVisibility(off){
+ $('liveAverageTile').hidden=off;
+ $('liveTotals').classList.toggle('single',off);
+ $('liveNote').textContent=off?'対象外のため⑮平均額は非表示です。⑭総計は参考値です。':'3か月分の入力額を自動集計（平均額は1円未満切捨て）。判定前の参考値です。';
+}
+function calculate(data){
+ const {total,average}=payrollTotals(data.totals),threshold=data.insured==='unknown'?null:Number(data.insured),daysOK=threshold!==null&&data.days.every(x=>x>=threshold);
+ const schemes={health:evaluateScheme(data.health,average,data.priorHealth,TABLES.health,data.direction,daysOK,data.insured),pension:evaluateScheme(data.pension,average,data.priorPension,TABLES.pension,data.direction,daysOK,data.insured)};
+ const statuses=Object.values(schemes).map(s=>s.state);const status=statuses.includes('warn')?'warn':statuses.includes('good')?'good':'off';
+ return {total,average,threshold,daysOK,schemes,status,amend:shift(data.start,3)};
+}
+const HELPS={
+ start:'変更が実績として1か月分反映された最初の給与支給月を入力。月途中の日割り昇給では満額反映された支給月を起算とします。遡及昇給の場合は差額支給月とその調整額を確認してください。',
+ direction:'基本給・時給単価・手当・支給率、契約上の労働時間・日数の変更を確認。単なる残業時間の増減は変動に該当しません。賃金体系の変更や手当の新設・廃止が複合的な場合は「複合変動・不明」で確認してください。',
+ insured:'一般の被保険者は3か月すべて17日以上。特定適用事業所等の短時間労働者は11日以上です。単なるパート勤務の呼称で判断しないでください。対象期間中に区分が変わる場合は個別確認が必要です。',
+ old:'改定直前に適用される健保・厚年それぞれの標準報酬月額（円）を入力。給与データの保険料徴収月と適用月が一致するとは限りません。',
+ prior:'上限・下限の1等級差例外の確認に使用します。従前の標準報酬月額そのものではなく、それを決定した際の実際の報酬月額を入力してください。',
+ total:'社会保険上の報酬総額（税引前）。残業手当、非課税通勤手当、現物給与等を含め、複数月分通勤手当・遡及差額を適切に調整してください。報酬に該当しない支給は除外します。',
+ days:'支給月ではなく給与計算対象期間の基礎日数を入力。月給制は原則暦日数。欠勤控除がある場合は給与規程等で定めた基礎日数から欠勤日数を控除。日給・時給制は出勤日数（有給休暇を含む）を確認してください。'
+};
+document.querySelectorAll('[data-help]').forEach((el,i)=>{const t=HELPS[el.dataset.help];el.className='help';el.innerHTML='<button type="button" class="hint" aria-expanded="false" aria-label="注意事項を表示" aria-controls="tip'+i+'">?</button><span class="tip" role="tooltip" id="tip'+i+'">'+esc(t)+'</span>';const b=el.querySelector('button');b.setAttribute('aria-describedby','tip'+i);b.addEventListener('click',e=>{e.preventDefault();const was=el.classList.contains('open');document.querySelectorAll('.help.open').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});el.classList.toggle('open',!was);el.classList.toggle('hoverhide',was);b.setAttribute('aria-expanded',String(!was));});el.addEventListener('mouseleave',()=>el.classList.remove('hoverhide'));b.addEventListener('blur',()=>{el.classList.remove('hoverhide');el.classList.remove('open');b.setAttribute('aria-expanded','false')});b.addEventListener('keydown',e=>{if(e.key==='Escape'){el.classList.remove('open');el.classList.add('hoverhide');b.setAttribute('aria-expanded','false')}})});
+document.addEventListener('click',e=>{if(!e.target.closest('.help'))document.querySelectorAll('.help.open').forEach(el=>{el.classList.remove('open');el.querySelector('button').setAttribute('aria-expanded','false')})});
+// Native select controls always expose the whole grade table, including after selection.
+function populateGrades(id,values){
+ $(id).innerHTML='<option value="">選択</option>'+values.map((x,i)=>'<option value="'+x+'">'+fmt(x)+'円（'+(i+1)+'等級）</option>').join('')+'<option value="対象外">対象外（非加入）</option>';
+}
+populateGrades('health',HEALTH);
+populateGrades('pension',PENSION);
+function refreshDates(){let m=$('start').value;for(let i=0;i<3;i++)$('m'+i).textContent=m?monthLabel(shift(m,i)):(i+1)+'か月目'}
+function refreshPrior(){let h=oldValue($('health').value,TABLES.health),p=oldValue($('pension').value,TABLES.pension);const a=h===HEALTH[0]||h===HEALTH.at(-1),b=p===PENSION[0]||p===PENSION.at(-1);$('priorBox').hidden=!(a||b);$('priorHealthField').hidden=!a;$('priorPensionField').hidden=!b;}
+let hasResult=false;
+function stale(){if(hasResult){$('result').hidden=true;$('empty').hidden=false;$('changed').hidden=false;$('resultTag').textContent='';hasResult=false;setLiveAverageVisibility(false)}}
+function validate(){
+ let errors=[],data={start:$('start').value,direction:$('direction').value,insured:$('insured').value,totals:[],days:[]};document.querySelectorAll('.invalid').forEach(el=>el.classList.remove('invalid'));
+ const bad=(id,msg)=>{errors.push({id,msg});$(id).classList.add('invalid')};
+ if(!/^\d{4}-\d{2}$/.test(data.start)||data.start<'2025-10'||data.start>'2027-05')bad('start','支給月を指定してください（改定月は2026年1月～2027年8月に対応）。');
+ if(!data.direction)bad('direction','固定的賃金の変動方向を選択してください。');
+ for(const key of ['health','pension']){data[key]=oldValue($(key).value,TABLES[key]);if(data[key]===null)bad(key,key==='health'?'健保の標準報酬月額を選択してください。':'厚年の標準報酬月額を選択してください。')}
+ if(data.health==='na'&&data.pension==='na')bad('health','少なくとも一方の加入制度を入力してください。');
+ for(const [key,field] of [['priorHealth','priorHealthField'],['priorPension','priorPensionField']]){data[key]=!$(field).hidden?n($(key).value):null;if(!$(field).hidden&&normalize($(key).value)&&data[key]===null)bad(key,'従前決定時の報酬月額は0以上の整数で入力してください。')}
+ for(let i=0;i<3;i++){let a=n($('total'+i).value),b=n($('days'+i).value);data.totals.push(a);data.days.push(b);if(a===null||a>100000000)bad('total'+i,(i+1)+'か月目の報酬月額は0～1億円の整数で入力してください。');if(b===null||b>31)bad('days'+i,(i+1)+'か月目の支払基礎日数は0～31日の整数で入力してください。')}
+ return {errors,data};
+}
+const titleMap={good:'対象候補',warn:'要確認',off:'対象外',na:'対象外（非加入）'};
+function largeDifference(s){return Number.isInteger(s.diff)&&Math.abs(s.diff)>=2}
+function offReasons(data,out){
+ if(out.status!=='off')return [];
+ const reasons=[];
+ if(data.direction==='none')reasons.push('固定的賃金の変動なし');
+ if(out.threshold!==null&&!out.daysOK){
+   const months=data.days.flatMap((days,i)=>days<out.threshold?[monthLabel(shift(data.start,i))+'：'+days+'日（基準'+out.threshold+'日未満）']:[]);
+   reasons.push('支払基礎日数不足の月あり：'+months.join('、'));
+ }
+ if(!reasons.length){
+   const grouped=new Map();
+   for(const [key,name] of [['health','健康保険'],['pension','厚生年金']]){
+     const scheme=out.schemes[key];
+     if(scheme.state==='off'){
+       if(!grouped.has(scheme.reason))grouped.set(scheme.reason,[]);
+       grouped.get(scheme.reason).push(name);
+     }
+   }
+   for(const [reason,names] of grouped)reasons.push(names.join('・')+'：'+reason);
+ }
+ return reasons;
+}
+function resultPresentation(out){
+ const status=out.status,large=Object.values(out.schemes).some(largeDifference);
+ const title=status==='warn'&&large?'要確認（2等級以上の差あり）':titleMap[status];
+ const summary=status==='good'?'入力条件に基づく随時改定の候補です。':status==='warn'&&large?'算出上は2等級以上の差があります。変動方向・被保険者区分・支払基礎日数など、未確定の要件を確認してください。':status==='warn'?'入力条件だけでは確定できません。下記を確認してください。':'入力条件では通常の随時改定の要件を満たしません。';
+ return {title,summary};
+}
+function insurance(s,name){if(s.state==='na')return '<div class="ins"><div class="ins-header"><strong>'+name+'</strong><span class="badge">非加入</span></div></div>';
+ const diffLabel=(s.diff>0?'+':'')+s.diff+'等級';
+ const diffHTML='<span class="grade-diff '+(largeDifference(s)?'high '+s.state:'')+'" aria-label="等級差 '+diffLabel+'">'+diffLabel+'</span>';
+ return '<div class="ins"><div class="ins-header"><strong>'+name+'</strong><span class="badge '+s.state+'">'+titleMap[s.state]+'</span></div><div class="ins-grid"><div><small>従前</small><strong>'+fmt(s.old.amount)+'<span class="grade"> 円</span></strong><div class="grade-line"><span class="grade">'+s.old.grade+'等級</span></div></div><div class="arrow" aria-hidden="true">→</div><div><small>平均から算出</small><strong>'+fmt(s.new.amount)+'<span class="grade"> 円</span></strong><div class="grade-line"><span class="grade">'+s.new.grade+'等級</span>'+diffHTML+'</div></div></div><p class="reason">'+esc(s.reason)+'</p></div>'}
+function condition(state,label,description){return '<div class="condition"><span class="cond-mark '+state+'">'+(state==='good'?'✓':state==='warn'?'!':'–')+'</span><div><span class="cond-label">'+esc(label)+'</span><small>'+esc(description)+'</small></div></div>'}
+function formMetrics(data,out){
+ const off=out.status==='off',label=out.status==='good'?'通常ケースの転記用':off?'参考値（対象外）':'参考値（届出要件未確定）';
+ const amount=n=>'<strong>'+fmt(n)+'</strong><span class="unit">円</span>';
+ const summaryCells=[
+  '<td class="summary-cell"><span class="summary-label">⑭ 総計</span>'+amount(out.total)+'</td>',
+  off?'<td class="summary-cell empty-summary" aria-label="対象外のため平均額非表示"></td>':'<td class="summary-cell"><span class="summary-label">⑮ 平均額</span>'+amount(out.average)+'</td>',
+  '<td class="summary-cell unavailable"><span class="summary-label">⑯ 修正平均額</span>—</td>'
+ ];
+ const rows=data.totals.map((total,i)=>{
+  const [year,month]=shift(data.start,i).split('-');
+  return '<tr><th scope="row"><span class="year">'+year+'年</span>'+Number(month)+'月</th><td>'+data.days[i]+'<span class="day-unit">日</span></td><td class="unavailable" aria-label="通貨の内訳未入力">—</td><td class="unavailable" aria-label="現物の内訳未入力">—</td><td class="money-cell">'+amount(total)+'</td>'+summaryCells[i]+'</tr>';
+ }).join('');
+ const note=off?'対象外のため⑮平均額は非表示。⑭総計は参考値です。':'平均額は1円未満切捨て。遡及昇給差額を除いて入力した場合は⑭・⑮の転記に使用せず、⑯修正平均額等を確認してください。';
+ return '<div class="form-heading"><strong>月額変更届の記入額</strong><span>'+label+'</span></div><div class="form-table-scroll" tabindex="0" role="region" aria-label="月額変更届の記入額（横スクロール可能）"><table class="form-table" aria-label="給与支給月別の報酬月額・届書記入額"><colgroup><col class="month-col"><col class="days-col"><col class="split-col"><col class="split-col"><col class="sum-col"><col class="summary-col"></colgroup><thead><tr><th scope="col"><span class="field-no">⑨</span>支給月</th><th scope="col"><span class="field-no">⑩</span>日数</th><th scope="col"><span class="field-no">⑪</span>通貨</th><th scope="col"><span class="field-no">⑫</span>現物</th><th scope="col"><span class="field-no">⑬</span>合計 <span class="formula">（⑪＋⑫）</span></th><th scope="col">集計</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="form-date-row"><span>④ 改定年月'+(out.status==='good'?'（予定）':'（参考）')+'</span><strong>'+monthLabel(out.amend)+'</strong></div><p class="form-note table-note">⑪・⑫は内訳未入力、⑯は未計算です。⑬には入力した報酬月額を表示しています。'+note+'</p>';
+}
+function render(data,out){
+ const {status,average,threshold,daysOK,schemes,amend}=out,symbol=status==='good'?'✓':status==='warn'?'!':'–';const {title,summary}=resultPresentation(out);
+ const reasons=offReasons(data,out);
+ const reasonHTML=reasons.length?'<p><b>対象外の理由</b></p><ul class="status-reasons">'+reasons.map(reason=>'<li>'+esc(reason)+'</li>').join('')+'</ul>':'<p>'+esc(summary)+'</p>';
+ setLiveAverageVisibility(status==='off');
+ const dstate=data.direction==='none'?'off':data.direction==='unknown'?'warn':'good',dt={up:'上昇',down:'下降',none:'変動なし',unknown:'複合変動・不明'}[data.direction];
+ $('empty').hidden=true;$('changed').hidden=true;$('result').hidden=false;$('resultTag').textContent='通常の随時改定';
+ $('result').innerHTML='<div class="status '+status+'"><span class="status-symbol">'+symbol+'</span><div><strong>'+title+'</strong>'+reasonHTML+'</div></div>'+formMetrics(data,out)+'<div class="insurance-list">'+insurance(schemes.health,'健康保険')+insurance(schemes.pension,'厚生年金')+'</div><div class="conditions">'+condition(dstate,'固定的賃金の変動',dt)+condition(threshold===null?'warn':daysOK?'good':'off','支払基礎日数',data.days.join('日 ／ ')+'日'+(threshold===null?'（適用基準を個別確認）':'（各月'+threshold+'日以上）'))+'</div><p class="limit">「平均から算出」は比較用の標準報酬月額です。対象外の場合は改定後の金額を示すものではありません。</p>';
+ hasResult=true;
+}
+$('checker').addEventListener('submit',e=>{e.preventDefault();const {errors,data}=validate();if(errors.length){stale();$('error').hidden=false;$('error').innerHTML=errors.map(x=>esc(x.msg)).join('<br>');$(errors[0].id).focus();return}$('error').hidden=true;render(data,calculate(data));if(window.matchMedia('(max-width: 820px)').matches)$('resultHeading').scrollIntoView({block:'start',behavior:'smooth'});});
+$('checker').addEventListener('input',e=>{if(e.target.id==='start')refreshDates();if(e.target.id==='health'||e.target.id==='pension')refreshPrior();if(/^total[0-2]$/.test(e.target.id))refreshLiveTotals();e.target.classList.remove('invalid');stale();$('error').hidden=true});
+$('checker').addEventListener('change',e=>{if(e.target.id==='start')refreshDates();if(e.target.id==='health'||e.target.id==='pension')refreshPrior();if(/^total[0-2]$/.test(e.target.id))refreshLiveTotals();stale()});
+$('checker').addEventListener('reset',()=>{setTimeout(()=>{hasResult=false;setLiveAverageVisibility(false);refreshDates();refreshPrior();refreshLiveTotals();$('result').hidden=true;$('empty').hidden=false;$('changed').hidden=true;$('error').hidden=true;$('resultTag').textContent='';document.querySelectorAll('.invalid').forEach(x=>x.classList.remove('invalid'));$('start').focus()},0)});
+$('example').addEventListener('click',()=>{let ex={start:'2026-09',direction:'up',insured:'17',health:'260000',pension:'260000',total0:'300000',total1:'306000',total2:'294000',days0:'31',days1:'30',days2:'31',priorHealth:'',priorPension:''};for(let key of Object.keys(ex))$(key).value=ex[key];refreshDates();refreshPrior();refreshLiveTotals();document.querySelectorAll('.invalid').forEach(el=>el.classList.remove('invalid'));$('error').hidden=true;render(validate().data,calculate(validate().data));});
+refreshDates();refreshPrior();refreshLiveTotals();
+</script></body></html>
